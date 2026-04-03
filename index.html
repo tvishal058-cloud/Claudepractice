@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOMOVATION Services — Gujarat GMP Infrastructure Partner</title>
+<style>
+  :root {
+    --navy: #0B1426;
+    --navy2: #1A2C5E;
+    --gold: #C8A84B;
+    --blue: #0078D4;
+    --green: #25D366;
+    --bg: #F4F6FA;
+    --white: #FFFFFF;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --radius: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, system-ui, -apple-system, sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+  a { text-decoration: none; color: inherit; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy); border-bottom: 2px solid var(--gold);
+    padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+    height: 64px; gap: 16px;
+  }
+  .nav-brand { display: flex; flex-direction: column; }
+  .nav-brand .logo { font-size: 20px; font-weight: 800; color: var(--gold); letter-spacing: 1px; }
+  .nav-brand .tagline { font-size: 10px; color: #94A3B8; letter-spacing: 0.5px; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 20px; }
+  .nav-links a { color: #CBD5E1; font-size: 13px; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-ctas { display: flex; gap: 10px; }
+  .btn-call {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gold); color: var(--navy); font-size: 13px; font-weight: 700;
+    padding: 8px 16px; border-radius: 6px; transition: opacity .2s;
+  }
+  .btn-call:hover { opacity: .88; }
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--green); color: var(--white); font-size: 13px; font-weight: 700;
+    padding: 8px 16px; border-radius: 6px; transition: opacity .2s;
+  }
+  .btn-wa:hover { opacity: .88; }
+  @media(max-width:768px) {
+    .nav-links { display: none; }
+    .nav-brand .tagline { display: none; }
+    .btn-call span, .btn-wa span { display: none; }
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0D3B6E 100%);
+    color: var(--white); padding: 80px 24px 60px; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,168,75,.12) 0%, transparent 70%);
+  }
+  .hero-label {
+    display: inline-block; background: rgba(200,168,75,.15); color: var(--gold);
+    border: 1px solid rgba(200,168,75,.4); font-size: 12px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 24px;
+  }
+  .hero h1 { font-size: clamp(32px,5vw,60px); font-weight: 900; line-height: 1.1; margin-bottom: 16px; }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub { font-size: clamp(15px,2vw,19px); color: #94A3B8; max-width: 640px; margin: 0 auto 12px; }
+  .hero-belt { font-size: 13px; color: #64748B; margin-bottom: 36px; }
+  .hero-belt strong { color: #94A3B8; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 48px; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy); font-size: 15px; font-weight: 800;
+    padding: 14px 28px; border-radius: 8px; display: inline-flex; align-items: center; gap: 8px; transition: opacity .2s;
+  }
+  .btn-primary:hover { opacity: .88; }
+  .btn-secondary {
+    background: transparent; color: var(--white); font-size: 15px; font-weight: 700;
+    padding: 14px 28px; border-radius: 8px; border: 2px solid rgba(255,255,255,.3);
+    display: inline-flex; align-items: center; gap: 8px; transition: border-color .2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .badge-strip { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .badge {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15);
+    color: #CBD5E1; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 4px;
+    letter-spacing: .5px;
+  }
+
+  /* SECTION WRAPPER */
+  section { padding: 64px 24px; }
+  .section-bg { background: var(--bg); }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .section-title { font-size: clamp(24px,4vw,38px); font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+  .section-sub { font-size: 16px; color: var(--muted); max-width: 600px; margin-bottom: 40px; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .service-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px; transition: box-shadow .2s, border-color .2s;
+  }
+  .service-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.1); border-color: var(--gold); }
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 22px;
+  }
+  .service-card h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .service-card p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+  .service-tag {
+    display: inline-block; background: rgba(200,168,75,.1); color: #92741E;
+    font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 4px; border: 1px solid rgba(200,168,75,.3);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="top">
+  <div class="nav-brand">
+    <span class="logo">HOMOVATION</span>
+    <span class="tagline">GMP Infrastructure · Gujarat</span>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#intelligence">Target Accounts</a>
+    <a href="#templates">WA Templates</a>
+    <a href="#callscript">Call Script</a>
+    <a href="#followup">Follow-up</a>
+  </div>
+  <div class="nav-ctas">
+    <a class="btn-call" href="tel:+916352761650">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.7 9.82 19.79 19.79 0 01.67 1.18 2 2 0 012.65 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.64A16 16 0 0014.36 15l1-1a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      <span>Call Now</span>
+    </a>
+    <a class="btn-wa" href="https://wa.me/916352761650?text=Hi%20Vishal%2C%20I%20came%20across%20HOMOVATION%20Services.%20We%20are%20looking%20for%20GMP%20infrastructure%20support%20at%20our%20Gujarat%20facility.%20Can%20we%20connect%3F" target="_blank" rel="noopener">
+      <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-label">Gujarat's GMP Infrastructure Partner</div>
+  <h1>Built for<br><span>Gujarat Pharma.</span><br>Certified for the World.</h1>
+  <p class="hero-sub">From Vapi's API belt to Ahmedabad's biologics corridor — GMP-compliant flooring, cleanrooms, SS fabrication &amp; turnkey EPC across every major Gujarat pharma cluster.</p>
+  <p class="hero-belt"><strong>Serving:</strong> Vapi · Ankleshwar · Vadodara · Halol · Ahmedabad · Navsari · Sachin GIDC · Savli SEZ · Matoda · Indrad</p>
+  <div class="hero-ctas">
+    <a class="btn-primary" href="https://wa.me/916352761650?text=Hi%20Vishal%2C%20I%20want%20to%20book%20a%20free%20site%20assessment%20for%20our%20Gujarat%20facility.%20Please%20share%20available%20dates." target="_blank" rel="noopener">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Book Free Site Assessment
+    </a>
+    <a class="btn-secondary" href="tel:+916352761650">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.7 9.82 19.79 19.79 0 01.67 1.18 2 2 0 012.65 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.64A16 16 0 0014.36 15l1-1a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      Call +91 63527 61650
+    </a>
+  </div>
+  <div class="badge-strip">
+    <span class="badge">WHO-GMP TRS 986</span>
+    <span class="badge">EU-GMP Annex 1</span>
+    <span class="badge">Schedule M 2023</span>
+    <span class="badge">USFDA Compliant</span>
+    <span class="badge">ISO 14644</span>
+    <span class="badge">21 CFR Part 211</span>
+    <span class="badge">ISO 13485</span>
+    <span class="badge">CDSCO</span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section-bg" id="services">
+  <div class="container">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">Built for Every Zone in Gujarat Pharma</h2>
+    <p class="section-sub">From Vapi's chemical-heavy API floors to Ahmedabad's biologics Grade A cleanrooms — every service engineered to your compliance standard.</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🏭</div>
+        <h3>Epoxy / PU Flooring</h3>
+        <p>Seamless, chemical-resistant, cove skirting — engineered for API production and formulation zones across Vapi, Ankleshwar, and Bharuch belts. Ra &lt; 0.8μm surface finish, FDA-grade resins.</p>
+        <span class="service-tag">Vapi · Ankleshwar API Belt</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🧪</div>
+        <h3>Cleanroom Construction</h3>
+        <p>Grade A / B / C / D to ISO 14644 &amp; EU-GMP Annex 1. HVAC interface, pressure cascade, particle monitoring provisions. Injectable &amp; biologics facilities, Ahmedabad to Halol corridor.</p>
+        <span class="service-tag">Halol · Ahmedabad · Navsari</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Complete GMP Painting</h3>
+        <p>Anti-fungal, washable, chemical-resistant coatings zone-specific by classification. WHO-GMP TRS 986 &amp; Schedule M 2023 compliant surface finishing across all production and utility zones.</p>
+        <span class="service-tag">All Gujarat Pharma Zones</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔲</div>
+        <h3>False Ceiling Systems</h3>
+        <p>Sealed-joint GMP false ceilings with HVAC integration, light fixture sealing, pass-through provisions. Classified area rated. Suitable for retrofits and greenfield projects.</p>
+        <span class="service-tag">Classified Area Rated</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>SS 304 / 316L Fabrication</h3>
+        <p>Pass boxes (static &amp; dynamic), airlocks, garbing furniture, drain systems — Ra &lt; 0.8μm, weld-certified, documentation ready. Designed to EU-GMP Annex 1 and ASME BPE guidelines.</p>
+        <span class="service-tag">Weld-Certified · Ra&lt;0.8μm</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>EPC Turnkey Projects</h3>
+        <p>Design to commissioning under single contract. Compliance dossier, IQ/OQ/PQ documentation support, CDSCO/USFDA inspection readiness. Serving Gujarat's injectable &amp; API manufacturers.</p>
+        <span class="service-tag">Single Contract · Full Dossier</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ACCOUNT INTELLIGENCE BRIEF -->
+<section id="intelligence">
+  <div class="container">
+    <div class="section-label">Account Intelligence</div>
+    <h2 class="section-title">10 High-Priority Gujarat Targets</h2>
+    <p class="section-sub">Researched pain points, compliance pressure, and recommended entry for each account. Click any card to expand.</p>
+    <div class="intel-grid" id="intelGrid"></div>
+  </div>
+</section>
+
+<style>
+  .intel-grid { display: flex; flex-direction: column; gap: 12px; }
+  .intel-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; transition: border-color .2s;
+  }
+  .intel-card.open { border-color: var(--gold); }
+  .intel-header {
+    display: flex; align-items: center; gap: 16px; padding: 20px 24px;
+    cursor: pointer; user-select: none;
+  }
+  .intel-header:hover { background: #FAFBFC; }
+  .intel-num {
+    min-width: 32px; height: 32px; background: var(--navy); color: var(--gold);
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+  }
+  .intel-title { flex: 1; }
+  .intel-title h3 { font-size: 16px; font-weight: 700; color: var(--navy); }
+  .intel-title p { font-size: 12px; color: var(--muted); }
+  .intel-cluster {
+    font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 12px;
+    background: var(--bg); color: var(--navy2); border: 1px solid var(--border); white-space: nowrap;
+  }
+  .intel-chevron { color: var(--muted); transition: transform .2s; font-size: 18px; }
+  .intel-card.open .intel-chevron { transform: rotate(180deg); }
+  .intel-body {
+    display: none; padding: 0 24px 24px; border-top: 1px solid var(--border);
+  }
+  .intel-card.open .intel-body { display: block; }
+  .intel-body-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; margin: 16px 0 20px; }
+  .intel-fact { }
+  .intel-fact .label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+  .intel-fact .value { font-size: 14px; color: var(--text); font-weight: 500; }
+  .pain-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #FEF3C7; color: #92400E; font-size: 12px; font-weight: 600;
+    padding: 4px 12px; border-radius: 20px; border: 1px solid #FDE68A; margin-bottom: 14px;
+  }
+  .intel-wa {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green); color: var(--white); font-size: 13px; font-weight: 700;
+    padding: 10px 18px; border-radius: 8px; transition: opacity .2s;
+  }
+  .intel-wa:hover { opacity: .88; }
+</style>
+
+<script>
+const companies = [
+  {
+    num: 1,
+    name: "Sun Pharmaceutical Industries",
+    subtitle: "Halol, Vadodara District",
+    cluster: "Vadodara / Halol",
+    product: "Generic injectables, API, oral formulations",
+    standard: "USFDA, EU-GMP, WHO-GMP",
+    pain: "Post-USFDA warning letter compliance upgrades — flooring, cleanroom re-qualification",
+    service: "Epoxy flooring replacement + Grade B/C cleanroom infrastructure",
+    contact: "Plant Head / EHS Manager / QA Director",
+    wa: "Hi%20Vishal%2C%20I'm%20reaching%20out%20regarding%20GMP%20infrastructure%20work%20at%20our%20Sun%20Pharma%20Halol%20facility.%20We%20are%20reviewing%20flooring%20and%20cleanroom%20upgrades%20ahead%20of%20the%20next%20USFDA%20inspection.%20Can%20we%20schedule%20a%20site%20assessment%3F"
+  },
+  {
+    num: 2,
+    name: "Torrent Pharmaceuticals",
+    subtitle: "Indrad, Mehsana District",
+    cluster: "Mehsana / North Gujarat",
+    product: "Cardiovascular, CNS, oral formulations",
+    standard: "EU-GMP, WHO-GMP, Schedule M 2023",
+    pain: "EU-GMP Annex 1 (Aug 2023) sterile line compliance — sealed surfaces, pressure differential zones",
+    service: "Cleanroom construction + false ceiling + SS pass boxes for sterile suites",
+    contact: "Projects Manager / Plant Head",
+    wa: "Hi%20Vishal%2C%20We%20are%20Torrent%20Pharma%2C%20Indrad.%20We%20are%20reviewing%20cleanroom%20infrastructure%20upgrades%20for%20EU-GMP%20Annex%201%20compliance.%20Would%20like%20to%20understand%20HOMOVATION%27s%20capabilities%20for%20our%20sterile%20suite%20project."
+  },
+  {
+    num: 3,
+    name: "Zydus Lifesciences",
+    subtitle: "Moraiya, Ahmedabad",
+    cluster: "Ahmedabad",
+    product: "Biologics, biosimilars, vaccines, injectables",
+    standard: "EU-GMP Annex 1, USFDA, WHO-GMP, ISO 14644",
+    pain: "New biologics facility expansion — Grade A/B cleanroom build-out, HVAC interface, cGMP surfaces",
+    service: "Grade A/B cleanroom construction + epoxy flooring + SS fabrication",
+    contact: "Director Projects / VP Engineering / QA Head",
+    wa: "Hi%20Vishal%2C%20I'm%20from%20Zydus%20Lifesciences%2C%20Moraiya.%20We%20are%20working%20on%20a%20biologics%20facility%20expansion%20requiring%20Grade%20A%2FB%20cleanroom%20construction%20and%20GMP%20flooring.%20Can%20HOMOVATION%20present%20their%20capabilities%3F"
+  },
+  {
+    num: 4,
+    name: "Alembic Pharmaceuticals",
+    subtitle: "Vadodara (Multiple Units)",
+    cluster: "Vadodara",
+    product: "APIs, injectables, oral formulations, ophthalmics",
+    standard: "USFDA, EU-GMP, Schedule M 2023, WHO-GMP",
+    pain: "Schedule M 2023 retrofit deadline — facility upgrades across multiple production blocks",
+    service: "Epoxy flooring + GMP painting + SS fabrication across production zones",
+    contact: "Plant Head / Projects Director / QA Director",
+    wa: "Hi%20Vishal%2C%20I'm%20from%20Alembic%20Pharmaceuticals%2C%20Vadodara.%20We%20are%20working%20on%20Schedule%20M%202023%20compliance%20upgrades%20across%20our%20production%20blocks.%20Would%20like%20to%20discuss%20flooring%2C%20painting%2C%20and%20SS%20fabrication%20requirements%20with%20HOMOVATION."
+  },
+  {
+    num: 5,
+    name: "BDR Pharmaceuticals",
+    subtitle: "Savli SEZ / Palsana / Padra",
+    cluster: "Vadodara / Surat",
+    product: "Injectables, oncology, biologics, lyophilized",
+    standard: "EU-GMP Annex 1, USFDA, WHO-GMP, Schedule M",
+    pain: "Ongoing multi-site expansion — greenfield + brownfield EPC projects across SEZ and Surat units",
+    service: "Full EPC turnkey — ongoing partnership, scope expansion",
+    contact: "Projects Head / Director Operations",
+    wa: "Hi%20Vishal%2C%20BDR%20Pharma%20here.%20We%20have%20an%20upcoming%20project%20at%20our%20Savli%20SEZ%20%2F%20Palsana%20facility%20and%20wanted%20to%20discuss%20scope%20for%20HOMOVATION%20on%20cleanroom%2C%20flooring%2C%20and%20SS%20fabrication%20work."
+  },
+  {
+    num: 6,
+    name: "Gufic Biosciences",
+    subtitle: "Navsari Unit 2",
+    cluster: "Navsari / South Gujarat",
+    product: "Lyophilized injectables, biologics, critical care",
+    standard: "WHO-GMP, Schedule M 2023, EU-GMP",
+    pain: "Unit 2 active expansion — additional manufacturing suites, GMP infrastructure scale-up",
+    service: "Active project — cleanroom + flooring + SS fabrication scope expansion",
+    contact: "Plant Head / Projects Manager",
+    wa: "Hi%20Vishal%2C%20Gufic%20Biosciences%20Navsari%20Unit%202%20here.%20We%20are%20expanding%20our%20manufacturing%20suites%20and%20need%20to%20discuss%20additional%20scope%20for%20cleanroom%2C%20flooring%2C%20and%20SS%20fabrication%20work%20with%20HOMOVATION."
+  },
+  {
+    num: 7,
+    name: "Meril Life Sciences",
+    subtitle: "Vapi, South Gujarat",
+    cluster: "Vapi",
+    product: "Medical devices, implants, vascular stents, diagnostics",
+    standard: "ISO 13485, CDSCO MDR 2017, CE Mark, 21 CFR 820",
+    pain: "ISO 13485 cleanroom compliance for Class II/III devices — contamination control surface upgrades",
+    service: "Cleanroom construction + GMP flooring + SS fabrication for device manufacturing zones",
+    contact: "Projects Manager / QA Head / Plant Director",
+    wa: "Hi%20Vishal%2C%20I'm%20from%20Meril%20Life%20Sciences%2C%20Vapi.%20We%20are%20upgrading%20cleanroom%20infrastructure%20for%20ISO%2013485%20and%20MDR%20compliance%20in%20our%20device%20manufacturing%20area.%20Can%20HOMOVATION%20support%20with%20cleanroom%20and%20flooring%20work%3F"
+  },
+  {
+    num: 8,
+    name: "Intas Pharmaceuticals",
+    subtitle: "Matoda, Ahmedabad",
+    cluster: "Ahmedabad",
+    product: "Biologics, biosimilars, injectables, oncology",
+    standard: "EU-GMP Annex 1, USFDA, WHO-GMP, ISO 14644",
+    pain: "Grade A/B cleanroom upgrades for biologic injectables — EU-GMP Annex 1 mandatory compliance",
+    service: "Grade A/B cleanroom + epoxy flooring + SS pass boxes + GMP painting",
+    contact: "VP Projects / Plant Head / Engineering Head",
+    wa: "Hi%20Vishal%2C%20I'm%20from%20Intas%20Pharmaceuticals%2C%20Matoda.%20We%20have%20a%20cleanroom%20upgrade%20project%20for%20our%20biologics%20injectable%20line%20per%20EU-GMP%20Annex%201.%20Would%20like%20to%20evaluate%20HOMOVATION%20for%20cleanroom%20construction%2C%20flooring%2C%20and%20SS%20fabrication."
+  },
+  {
+    num: 9,
+    name: "Aarti Pharmalabs",
+    subtitle: "Vapi / Ankleshwar GIDC",
+    cluster: "Vapi / Ankleshwar",
+    product: "APIs, pharma intermediates, specialty chemicals",
+    standard: "WHO-GMP, Schedule M 2023, CPCB, REACH",
+    pain: "Aggressive chemical environments — acid/solvent-resistant flooring critical; CPCB and GMP audit compliance",
+    service: "Chemical-resistant PU / novolac epoxy flooring + cove skirting for API and chemical zones",
+    contact: "Plant Manager / EHS Head / Projects Head",
+    wa: "Hi%20Vishal%2C%20Aarti%20Pharmalabs%20here%2C%20Vapi%2FAnkleshwar.%20We%20need%20chemical-resistant%20flooring%20solutions%20for%20our%20API%20production%20area.%20Can%20HOMOVATION%20propose%20a%20solution%20for%20acid%2Fsolvent%20resistant%20PU%20flooring%20with%20cove%20skirting%3F"
+  },
+  {
+    num: 10,
+    name: "Ami Organics",
+    subtitle: "Sachin GIDC, Surat",
+    cluster: "Surat / Sachin GIDC",
+    product: "APIs — Eliquis, Remdesivir &amp; other regulated market intermediates",
+    standard: "WHO-GMP, Schedule M 2023, EDQM CEP, USFDA DMF",
+    pain: "Regulated market GMP upgrade — Schedule M 2023 deadline, EDQM CEP audit readiness",
+    service: "GMP epoxy flooring + anti-fungal painting + false ceiling for production &amp; QC zones",
+    contact: "Plant Head / QA Director / Projects Manager",
+    wa: "Hi%20Vishal%2C%20I'm%20from%20Ami%20Organics%2C%20Sachin%20GIDC%20Surat.%20We%20are%20upgrading%20our%20API%20manufacturing%20facility%20for%20Schedule%20M%202023%20compliance.%20Can%20HOMOVATION%20assess%20and%20quote%20for%20GMP%20flooring%2C%20painting%2C%20and%20ceiling%20work%3F"
+  }
+];
+
+function renderIntel() {
+  const grid = document.getElementById('intelGrid');
+  grid.innerHTML = companies.map(c => `
+    <div class="intel-card" id="card${c.num}">
+      <div class="intel-header" onclick="toggleCard(${c.num})">
+        <div class="intel-num">${String(c.num).padStart(2,'0')}</div>
+        <div class="intel-title">
+          <h3>${c.name}</h3>
+          <p>${c.subtitle}</p>
+        </div>
+        <span class="intel-cluster">${c.cluster}</span>
+        <span class="intel-chevron">&#8964;</span>
+      </div>
+      <div class="intel-body">
+        <div class="intel-body-grid">
+          <div class="intel-fact"><div class="label">Key Products</div><div class="value">${c.product}</div></div>
+          <div class="intel-fact"><div class="label">Compliance Standards</div><div class="value">${c.standard}</div></div>
+          <div class="intel-fact"><div class="label">Decision Maker</div><div class="value">${c.contact}</div></div>
+          <div class="intel-fact"><div class="label">Recommended Service</div><div class="value">${c.service}</div></div>
+        </div>
+        <div class="pain-chip">&#9888; Pain Point: ${c.pain}</div><br>
+        <a class="intel-wa" href="https://wa.me/916352761650?text=${c.wa}" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp ${c.name.split(' ')[0]}
+        </a>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCard(num) {
+  const card = document.getElementById('card' + num);
+  card.classList.toggle('open');
+}
+
+renderIntel();
+</script>
+
+
+<!-- WHATSAPP TEMPLATES STYLES -->
+<style>
+  .section-dark { background: var(--navy); color: var(--white); }
+  .section-dark .section-label { color: var(--gold); }
+  .section-dark .section-title { color: var(--white); }
+  .section-dark .section-sub { color: #94A3B8; }
+
+  .wa-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 32px; }
+  .wa-select {
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); color: var(--white);
+    font-size: 14px; padding: 10px 16px; border-radius: 8px; min-width: 260px; cursor: pointer;
+  }
+  .wa-select option { background: var(--navy2); color: var(--white); }
+
+  .wa-templates { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px,1fr)); gap: 20px; }
+  .wa-card {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .wa-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .wa-version {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); background: rgba(200,168,75,.12); border: 1px solid rgba(200,168,75,.3);
+    padding: 3px 10px; border-radius: 4px;
+  }
+  .wa-target { font-size: 12px; color: #64748B; }
+  .wa-text {
+    background: rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.08); border-radius: 8px;
+    padding: 16px; font-size: 13px; line-height: 1.7; color: #E2E8F0; white-space: pre-wrap;
+    min-height: 160px; margin-bottom: 14px; font-family: inherit;
+  }
+  .wa-actions { display: flex; gap: 10px; }
+  .btn-copy {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.1); color: var(--white); border: 1px solid rgba(255,255,255,.2);
+    font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 6px;
+    cursor: pointer; transition: background .2s; font-family: inherit;
+  }
+  .btn-copy:hover { background: rgba(255,255,255,.18); }
+  .btn-copy.copied { background: #16A34A; border-color: #16A34A; }
+  .btn-wa-open {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--green); color: var(--white); font-size: 12px; font-weight: 600;
+    padding: 8px 14px; border-radius: 6px; transition: opacity .2s;
+  }
+  .btn-wa-open:hover { opacity: .85; }
+</style>
+
+<!-- WHATSAPP TEMPLATES SECTION -->
+<section class="section-dark" id="templates" style="padding:64px 24px;">
+  <div class="container">
+    <div class="section-label">WhatsApp Outreach</div>
+    <h2 class="section-title">Personalised Message Templates</h2>
+    <p class="section-sub">Two versions per company — Version A for QA/Plant Head (technical), Version B for MD/Projects (benefit-led). Select a company to load templates.</p>
+
+    <div class="wa-controls">
+      <select class="wa-select" id="companySelect" onchange="loadTemplates()">
+        <option value="">-- Select Target Company --</option>
+      </select>
+    </div>
+
+    <div class="wa-templates" id="waTemplates">
+      <div style="color:#64748B;font-size:14px;grid-column:1/-1;text-align:center;padding:40px 0;">
+        Select a company above to load its personalised message templates.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALL SCRIPT SECTION -->
+<style>
+  .script-wrap {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; margin-bottom: 32px;
+  }
+  .script-block { padding: 24px 28px; border-bottom: 1px solid var(--border); }
+  .script-block:last-child { border-bottom: none; }
+  .script-step {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .script-step-num {
+    width: 22px; height: 22px; background: var(--navy); color: var(--gold);
+    border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center;
+  }
+  .script-block h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .script-quote {
+    background: var(--bg); border-left: 3px solid var(--gold); padding: 14px 18px;
+    font-size: 14px; line-height: 1.7; color: var(--text); border-radius: 0 6px 6px 0;
+    font-style: italic; margin-bottom: 8px;
+  }
+  .script-tip { font-size: 12px; color: var(--muted); }
+  .objection-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 14px; margin-top: 24px; }
+  .obj-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 18px;
+  }
+  .obj-q { font-size: 13px; font-weight: 700; color: #DC2626; margin-bottom: 8px; }
+  .obj-a { font-size: 13px; color: var(--text); line-height: 1.6; }
+  .obj-a strong { color: var(--navy); }
+</style>
+
+<section id="callscript" style="padding:64px 24px;">
+  <div class="container">
+    <div class="section-label">Cold Call Script</div>
+    <h2 class="section-title">30-Second Gujarat Pharma Cold Call</h2>
+    <p class="section-sub">Opening hook calibrated to Gujarat's current compliance pressure. Use this verbatim or adapt to your style.</p>
+
+    <div class="script-wrap">
+      <div class="script-block">
+        <div class="script-step"><span class="script-step-num">1</span>Opening Hook (0–8 sec)</div>
+        <h4>Get Attention Immediately</h4>
+        <div class="script-quote">
+          "Good morning, I'm Vishal from HOMOVATION Services — we are Gujarat's GMP infrastructure contractor. We've recently completed cleanroom and flooring projects for pharma manufacturers in [Vapi / Vadodara / Navsari — name their cluster]. I'm calling because [Company Name] came up on our radar as a facility that may be working towards [Schedule M 2023 / USFDA re-inspection / EU-GMP Annex 1] compliance — is that accurate?"
+        </div>
+        <p class="script-tip">&#9654; Pause here. Let them confirm. This hook is a compliance mirror — it makes them feel understood, not sold to.</p>
+      </div>
+
+      <div class="script-block">
+        <div class="script-step"><span class="script-step-num">2</span>Pain Statement (8–20 sec)</div>
+        <h4>Name the Problem They Already Have</h4>
+        <div class="script-quote">
+          "We specialize in the exact infrastructure work that gets flagged in GMP audits — epoxy flooring, cleanroom walls and ceilings, SS pass boxes and airlocks. Most facilities in Gujarat are still retrofitting to meet revised Schedule M 2023 requirements. We handle it end-to-end with full IQ/OQ documentation — so your QA team has everything they need for the inspection dossier."
+        </div>
+        <p class="script-tip">&#9654; No feature dumping. One clear value: GMP-ready documentation included.</p>
+      </div>
+
+      <div class="script-block">
+        <div class="script-step"><span class="script-step-num">3</span>Soft CTA (20–30 sec)</div>
+        <h4>Ask for 15 Minutes, Not a Contract</h4>
+        <div class="script-quote">
+          "I'm not asking for a contract today — just a 15-minute call or a plant visit so I can walk through what we've done for similar facilities in Gujarat and see if there's a fit. Would [specific day] or [specific day] work better for you?"
+        </div>
+        <p class="script-tip">&#9654; Always offer two specific days — it forces a choice, not a yes/no. Follow up same day on WhatsApp.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:700;color:var(--navy);margin-bottom:16px;">Handle Common Objections</h3>
+    <div class="objection-grid">
+      <div class="obj-card">
+        <div class="obj-q">"We already have a contractor."</div>
+        <div class="obj-a"><strong>Response:</strong> "That's great — most of our clients came to us after a first contractor. I'm not asking you to switch. I'm asking for a 15-minute comparison so you have a benchmark. No obligation." <em>Then stop talking.</em></div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">"We're not planning any work right now."</div>
+        <div class="obj-a"><strong>Response:</strong> "Understood. Schedule M 2023 timelines are moving faster than most teams expect. Can I send you a one-page summary of what we've done for Gujarat facilities? That way, when the time comes, you already know us." <em>Get their WhatsApp.</em></div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-q">"Send an email."</div>
+        <div class="obj-a"><strong>Response:</strong> "Absolutely — what's your WhatsApp? I'll send a PDF with our Gujarat project credentials so you can review it in 2 minutes. Email gets lost — I want to make sure you actually see it." <em>Move to WhatsApp.</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOLLOW-UP SEQUENCE SECTION -->
+<style>
+  .followup-timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .followup-timeline::before {
+    content: ''; position: absolute; left: 28px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--blue), var(--green));
+  }
+  .fu-item { display: flex; gap: 24px; padding-bottom: 32px; position: relative; }
+  .fu-dot {
+    min-width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; flex-direction: column; font-size: 11px; font-weight: 800;
+    z-index: 1; border: 3px solid var(--white); box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  }
+  .fu-dot.d1 { background: var(--gold); color: var(--navy); }
+  .fu-dot.d4 { background: var(--blue); color: var(--white); }
+  .fu-dot.d10 { background: var(--green); color: var(--white); }
+  .fu-dot .day-label { font-size: 9px; font-weight: 600; opacity: .8; }
+  .fu-card {
+    flex: 1; background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px 24px;
+  }
+  .fu-card h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .fu-card .fu-angle { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .fu-msg {
+    background: var(--bg); border-radius: 8px; padding: 14px 16px;
+    font-size: 13px; line-height: 1.75; color: var(--text); white-space: pre-wrap;
+    margin-bottom: 14px; font-family: inherit;
+  }
+  .fu-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+</style>
+
+<section class="section-bg" id="followup" style="padding:64px 24px;">
+  <div class="container">
+    <div class="section-label">Follow-up Sequence</div>
+    <h2 class="section-title">3-Message Nurture Sequence</h2>
+    <p class="section-sub">Send these after the first call or WhatsApp. Each message uses a different angle — recap, compliance urgency, then social proof. Use the copy or WhatsApp button to send instantly.</p>
+
+    <div class="followup-timeline">
+
+      <!-- DAY 1 -->
+      <div class="fu-item">
+        <div class="fu-dot d1">
+          <span style="font-size:15px;font-weight:900;">1</span>
+          <span class="day-label">DAY</span>
+        </div>
+        <div class="fu-card">
+          <h4>Day 1 — Introduction Recap</h4>
+          <div class="fu-angle">Angle: Warm recap + credentials. Send within 2 hours of first contact.</div>
+          <div class="fu-msg" id="fu1text">Hi [Name],
+
+Great connecting with you today. As mentioned, HOMOVATION Services specialises in GMP infrastructure — epoxy/PU flooring, cleanrooms (Grade A–D), SS fabrication, and turnkey EPC — all with full IQ/OQ documentation.
+
+We have active projects running across Gujarat pharma facilities right now, including in [their cluster / nearby area].
+
+I'm attaching a short overview of our work. Would love to schedule a quick 15-minute call or a plant visit at your convenience.
+
+— Vishal Tanvish | HOMOVATION Services
+📞 +91 63527 61650 | GSTIN: 24AAGCH6323N2ZD</div>
+          <div class="fu-actions">
+            <button class="btn-copy" onclick="copyText('fu1text', this)">&#128203; Copy Message</button>
+            <a class="btn-wa-open" href="https://wa.me/916352761650?text=Hi%20%5BName%5D%2C%0A%0AGreat%20connecting%20with%20you%20today.%20As%20mentioned%2C%20HOMOVATION%20Services%20specialises%20in%20GMP%20infrastructure%20%E2%80%94%20epoxy%2FPU%20flooring%2C%20cleanrooms%20%28Grade%20A%E2%80%93D%29%2C%20SS%20fabrication%2C%20and%20turnkey%20EPC%20%E2%80%94%20all%20with%20full%20IQ%2FOQ%20documentation.%0A%0AWe%20have%20active%20projects%20running%20across%20Gujarat%20pharma%20facilities.%20I%E2%80%99d%20love%20to%20schedule%20a%20quick%20plant%20visit.%0A%0A%E2%80%94%20Vishal%20%7C%20HOMOVATION%20%7C%20%2B91%2063527%2061650" target="_blank" rel="noopener">
+              &#128172; Send on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 4 -->
+      <div class="fu-item">
+        <div class="fu-dot d4">
+          <span style="font-size:15px;font-weight:900;">4</span>
+          <span class="day-label">DAY</span>
+        </div>
+        <div class="fu-card">
+          <h4>Day 4 — Compliance Deadline Hook</h4>
+          <div class="fu-angle">Angle: Urgency via Schedule M 2023 deadline. Keep it factual, not pushy.</div>
+          <div class="fu-msg" id="fu4text">Hi [Name],
+
+Following up from my earlier message.
+
+Quick note — CDSCO's revised Schedule M 2023 mandates specific GMP infrastructure standards for all licensed manufacturers. Many Gujarat facilities are currently in the retrofit phase, and inspection timelines are tighter than expected.
+
+The specific areas we help with — flooring, cleanroom classification, SS airlocks/pass boxes — are frequently flagged in GMP observations.
+
+If you'd like a no-obligation walk-through of what a compliant facility looks like in practice, I'm happy to come to your plant.
+
+— Vishal | HOMOVATION Services | +91 63527 61650</div>
+          <div class="fu-actions">
+            <button class="btn-copy" onclick="copyText('fu4text', this)">&#128203; Copy Message</button>
+            <a class="btn-wa-open" href="https://wa.me/916352761650?text=Hi%20%5BName%5D%2C%0A%0AFollowing%20up%20from%20my%20earlier%20message.%0A%0AQuick%20note%20%E2%80%94%20CDSCO%27s%20revised%20Schedule%20M%202023%20mandates%20specific%20GMP%20infrastructure%20standards%20for%20all%20licensed%20manufacturers.%20Many%20Gujarat%20facilities%20are%20currently%20in%20the%20retrofit%20phase.%0A%0AIf%20you%27d%20like%20a%20no-obligation%20walk-through%2C%20I%27m%20happy%20to%20come%20to%20your%20plant.%0A%0A%E2%80%94%20Vishal%20%7C%20HOMOVATION%20%7C%20%2B91%2063527%2061650" target="_blank" rel="noopener">
+              &#128172; Send on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 10 -->
+      <div class="fu-item">
+        <div class="fu-dot d10">
+          <span style="font-size:15px;font-weight:900;">10</span>
+          <span class="day-label">DAY</span>
+        </div>
+        <div class="fu-card">
+          <h4>Day 10 — Social Proof Close</h4>
+          <div class="fu-angle">Angle: Peer validation from same Gujarat cluster. Final nudge without pressure.</div>
+          <div class="fu-msg" id="fu10text">Hi [Name],
+
+Last follow-up from my side — I don't want to keep pinging if it's not the right time.
+
+Just wanted to share: we recently completed a GMP infrastructure project for a lyophilized injectable manufacturer in South Gujarat and a biologics facility in the Vadodara corridor — both are now audit-ready for their respective CDSCO and WHO-GMP inspections.
+
+If there's ever a facility upgrade, new block, or inspection coming up at your plant — we're here. We cover all of Gujarat and can mobilise quickly.
+
+WhatsApp anytime: +91 63527 61650
+
+— Vishal | HOMOVATION Services, Kamrej, Surat</div>
+          <div class="fu-actions">
+            <button class="btn-copy" onclick="copyText('fu10text', this)">&#128203; Copy Message</button>
+            <a class="btn-wa-open" href="https://wa.me/916352761650?text=Hi%20%5BName%5D%2C%0A%0ALast%20follow-up%20from%20my%20side.%0A%0AWe%20recently%20completed%20GMP%20infrastructure%20projects%20for%20pharma%20manufacturers%20in%20South%20Gujarat%20and%20the%20Vadodara%20corridor%20%E2%80%94%20both%20now%20audit-ready.%0A%0AIf%20there%27s%20ever%20a%20facility%20upgrade%20or%20inspection%20coming%20up%2C%20we%27re%20here.%20WhatsApp%20anytime.%0A%0A%E2%80%94%20Vishal%20%7C%20HOMOVATION%20%7C%20Kamrej%2C%20Surat%20%7C%20%2B91%2063527%2061650" target="_blank" rel="noopener">
+              &#128172; Send on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:var(--navy);border-top:2px solid var(--gold);padding:48px 24px 32px;color:var(--white);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;margin-bottom:40px;">
+
+      <div>
+        <div style="font-size:22px;font-weight:900;color:var(--gold);letter-spacing:1px;margin-bottom:6px;">HOMOVATION</div>
+        <div style="font-size:12px;color:#64748B;letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px;">Services Pvt Ltd</div>
+        <p style="font-size:13px;color:#94A3B8;line-height:1.7;">Gujarat's most technically rigorous GMP infrastructure contractor. From Vapi to Ahmedabad — every floor, wall, and cleanroom built to your compliance standard.</p>
+      </div>
+
+      <div>
+        <h4 style="font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">Contact</h4>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="tel:+916352761650" style="display:flex;align-items:center;gap:10px;color:#CBD5E1;font-size:14px;transition:color .2s;" onmouseover="this.style.color='#C8A84B'" onmouseout="this.style.color='#CBD5E1'">
+            <span style="font-size:16px;">📞</span> +91 63527 61650
+          </a>
+          <a href="https://wa.me/916352761650?text=Hi%20Vishal%2C%20I%27d%20like%20to%20discuss%20a%20GMP%20infrastructure%20project%20at%20our%20Gujarat%20facility." target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;color:#CBD5E1;font-size:14px;transition:color .2s;" onmouseover="this.style.color='#25D366'" onmouseout="this.style.color='#CBD5E1'">
+            <span style="font-size:16px;">💬</span> WhatsApp Us
+          </a>
+          <a href="mailto:tvishal058@gmail.com" style="display:flex;align-items:center;gap:10px;color:#CBD5E1;font-size:14px;transition:color .2s;" onmouseover="this.style.color='#C8A84B'" onmouseout="this.style.color='#CBD5E1'">
+            <span style="font-size:16px;">✉️</span> tvishal058@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">Compliance Standards</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#94A3B8;font-size:11px;font-weight:600;padding:4px 10px;border-radius:4px;">WHO-GMP TRS 986</span>
+          <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#94A3B8;font-size:11px;font-weight:600;padding:4px 10px;border-radius:4px;">EU-GMP Annex 1</span>
+          <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#94A3B8;font-size:11px;font-weight:600;padding:4px 10px;border-radius:4px;">Schedule M 2023</span>
+          <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#94A3B8;font-size:11px;font-weight:600;padding:4px 10px;border-radius:4px;">21 CFR Part 211</span>
+          <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#94A3B8;font-size:11px;font-weight:600;padding:4px 10px;border-radius:4px;">ISO 14644</span>
+          <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#94A3B8;font-size:11px;font-weight:600;padding:4px 10px;border-radius:4px;">ISO 13485</span>
+          <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#94A3B8;font-size:11px;font-weight:600;padding:4px 10px;border-radius:4px;">USFDA</span>
+          <span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#94A3B8;font-size:11px;font-weight:600;padding:4px 10px;border-radius:4px;">CDSCO</span>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">Gujarat Clusters Served</h4>
+        <div style="font-size:13px;color:#94A3B8;line-height:2;">
+          Vapi GIDC &nbsp;·&nbsp; Ankleshwar GIDC<br>
+          Vadodara &amp; Halol<br>
+          Savli SEZ &amp; Padra<br>
+          Ahmedabad &amp; Matoda<br>
+          Navsari &amp; Surat Belt<br>
+          Sachin GIDC &amp; Kamrej<br>
+          Mehsana &amp; Indrad
+        </div>
+      </div>
+
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+      <div style="font-size:12px;color:#475569;">
+        GSTIN: <strong style="color:#94A3B8;">24AAGCH6323N2ZD</strong> &nbsp;|&nbsp;
+        HQ: Kamrej, Surat, Gujarat, India
+      </div>
+      <div style="font-size:12px;color:#475569;">
+        &copy; 2025 HOMOVATION Services Pvt Ltd. All rights reserved.
+      </div>
+      <div style="display:flex;gap:12px;">
+        <a href="tel:+916352761650" class="btn-call" style="padding:8px 16px;font-size:12px;">📞 Call</a>
+        <a href="https://wa.me/916352761650?text=Hi%20Vishal%2C%20I%27d%20like%20to%20discuss%20GMP%20infrastructure%20work%20at%20our%20Gujarat%20facility." class="btn-wa" style="padding:8px 16px;font-size:12px;" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP TEMPLATES + COPY JS -->
+<script>
+const waTemplates = {
+  1: {
+    name: "Sun Pharma — Halol",
+    a: {
+      target: "Plant Head / QA Director",
+      text: `Dear [Plant Head / QA Director],
+
+I'm Vishal from HOMOVATION Services Pvt Ltd, Surat — a GMP infrastructure contractor with active projects across Gujarat's pharmaceutical belt.
+
+We specialise in:
+• Epoxy / PU flooring — seamless, chemical-resistant, cove skirting
+• Cleanroom construction — Grade A/B/C/D, ISO 14644
+• SS 316L fabrication — pass boxes, airlocks, Ra <0.8μm
+• Complete GMP painting & false ceiling systems
+• Turnkey EPC with full IQ/OQ compliance dossier
+
+Your Halol facility is likely in scope for USFDA re-inspection readiness upgrades. We have deep experience executing GMP floor replacement and cleanroom re-qualification in active pharma plants without disrupting production.
+
+Would you be available for a 15-minute call this week?
+
+— Vishal Tanvish | HOMOVATION Services Pvt Ltd
+📞 +91 63527 61650 | GSTIN: 24AAGCH6323N2ZD`,
+      wa: "Dear%20%5BPlant%20Head%5D%2C%0A%0AI%27m%20Vishal%20from%20HOMOVATION%20Services%20Pvt%20Ltd%2C%20Surat%20%E2%80%94%20a%20GMP%20infrastructure%20contractor%20with%20active%20projects%20across%20Gujarat.%0A%0AWe%20specialise%20in%20epoxy%20flooring%2C%20cleanrooms%20%28Grade%20A%2FB%2FC%2FD%29%2C%20SS%20316L%20fabrication%2C%20and%20turnkey%20EPC%20with%20full%20IQ%2FOQ%20dossier.%0A%0AYour%20Halol%20facility%20may%20be%20in%20scope%20for%20USFDA%20re-inspection%20readiness%20upgrades.%20Can%20we%20schedule%2015%20minutes%20this%20week%3F%0A%0A%E2%80%94%20Vishal%20%7C%20HOMOVATION%20%7C%20%2B91%2063527%2061650"
+    },
+    b: {
+      target: "MD / Projects Manager",
+      text: `Hi [Name],
+
+Vishal here from HOMOVATION Services — we do GMP flooring, cleanrooms, and SS fabrication for pharma plants across Gujarat.
+
+Quick question: is Sun Pharma Halol currently doing any infrastructure upgrades ahead of the next regulatory inspection?
+
+We've worked on similar projects for manufacturers in the Vadodara and South Gujarat belts — full project + documentation, no subcontracting.
+
+Happy to come to Halol for a plant visit if it helps. Takes 15 minutes and you'll know exactly what's possible and at what cost.
+
+— Vishal | +91 63527 61650`,
+      wa: "Hi%20%5BName%5D%2C%0A%0AVishal%20here%20from%20HOMOVATION%20Services%20%E2%80%94%20GMP%20flooring%2C%20cleanrooms%2C%20and%20SS%20fabrication%20for%20pharma%20plants%20across%20Gujarat.%0A%0AIs%20Sun%20Pharma%20Halol%20doing%20any%20infrastructure%20upgrades%20ahead%20of%20the%20next%20inspection%3F%0A%0AWe%20can%20come%20for%20a%2015-minute%20plant%20visit.%20Full%20project%20%2B%20documentation%2C%20no%20subcontracting.%0A%0A%E2%80%94%20Vishal%20%7C%20HOMOVATION%20%7C%20%2B91%2063527%2061650"
+    }
+  },
+  2: {
+    name: "Torrent Pharma — Indrad",
+    a: {
+      target: "Projects Manager / Plant Head",
+      text: `Dear [Projects Manager],
+
+I'm Vishal from HOMOVATION Services, Surat — a GMP infrastructure contractor specialising in pharmaceutical manufacturing facilities across Gujarat.
+
+EU-GMP Annex 1 (effective August 2023) places specific requirements on sterile manufacturing surface finishes, pressure differential systems, and HVAC-integrated cleanroom construction. We help facilities like your Indrad sterile line meet these requirements with full documentation.
+
+Our scope for sterile suites:
+• Cleanroom construction — Grade A/B with HVAC interface
+• Seamless coved epoxy / PU flooring
+• SS 316L pass boxes, airlocks, sampling ports
+• False ceiling with sealed joints and HEPA provision
+• Complete IQ/OQ/PQ compliance documentation
+
+Would a plant visit to assess current status work for you?
+
+— Vishal Tanvish | HOMOVATION Services Pvt Ltd
+📞 +91 63527 61650`,
+      wa: "Dear%20%5BProjects%20Manager%5D%2C%0A%0AI%27m%20Vishal%20from%20HOMOVATION%20Services%2C%20Surat.%20EU-GMP%20Annex%201%20places%20specific%20requirements%20on%20sterile%20manufacturing%20infrastructure.%0A%0AWe%20can%20help%20your%20Indrad%20sterile%20line%20meet%20these%20requirements%20%E2%80%94%20cleanroom%20construction%2C%20epoxy%20flooring%2C%20SS%20316L%20pass%20boxes%2C%20and%20full%20IQ%2FOQ%20documentation.%0A%0AWould%20a%20plant%20visit%20work%3F%0A%0A%E2%80%94%20Vishal%20%7C%20HOMOVATION%20%7C%20%2B91%2063527%2061650"
+    },
+    b: {
+      target: "MD / Director",
+      text: `Hi [Name],
+
+Vishal from HOMOVATION Services here.
+
+We're working with a few pharma manufacturers in Mehsana and Ahmedabad on EU-GMP Annex 1 sterile line upgrades right now. Thought of Torrent Indrad — your sterile block may need similar attention.
+
+We do the full scope: cleanroom, flooring, SS airlocks, documentation. No need to manage multiple contractors.
+
+Worth a quick chat? I can come to Indrad any day this week.
+
+— Vishal | +91 63527 61650`,
+      wa: "Hi%20%5BName%5D%2C%0A%0AVishal%20from%20HOMOVATION%20Services.%0A%0AWe%27re%20doing%20EU-GMP%20Annex%201%20sterile%20line%20upgrades%20for%20pharma%20manufacturers%20in%20Gujarat%20right%20now.%20Thought%20of%20Torrent%20Indrad%20%E2%80%94%20your%20sterile%20block%20may%20need%20similar%20work.%0A%0AFullscope%3A%20cleanroom%2C%20flooring%2C%20SS%20airlocks%2C%20documentation.%20Can%20come%20to%20Indrad%20this%20week.%0A%0A%E2%80%94%20Vishal%20%7C%20HOMOVATION%20%7C%20%2B91%2063527%2061650"
+    }
+  },
+  7: {
+    name: "Meril Life Sciences — Vapi",
+    a: {
+      target: "Projects Manager / QA Head",
+      text: `Dear [Projects Manager],
+
+I'm Vishal from HOMOVATION Services Pvt Ltd — a GMP and cleanroom infrastructure contractor serving pharmaceutical and medical device manufacturers across Gujarat.
+
+For ISO 13485 and CDSCO MDR 2017-compliant device manufacturing, cleanroom classification and surface integrity are audited closely. We build:
+
+• ISO Class 7 & 8 cleanrooms (device manufacturing zones)
+• Seamless coved flooring — particle-trap-free
+• GMP false ceilings with HEPA integration
+• SS 316L fabrication — gowning furniture, pass boxes
+• Full IQ/OQ documentation package
+
+Given Meril's growth in implants and diagnostics, we believe your Vapi facility may have active or upcoming cleanroom scope. I'd appreciate a brief meeting to introduce our work.
+
+— Vishal Tanvish | HOMOVATION Services
+📞 +91 63527 61650 | Kamrej, Surat`,
+      wa: "Dear%20%5BProjects%20Manager%5D%2C%0A%0AI%27m%20Vishal%20from%20HOMOVATION%20Services%20%E2%80%94%20cleanroom%20and%20GMP%20infrastructure%20contractor%20for%20pharma%20and%20medical%20device%20manufacturers%20across%20Gujarat.%0A%0AWe%20build%20ISO%20Class%207%2F8%20cleanrooms%2C%20seamless%20flooring%2C%20SS%20fabrication%2C%20and%20full%20IQ%2FOQ%20documentation%20for%20ISO%2013485%20compliance.%0A%0AMay%20we%20schedule%20a%20brief%20meeting%20to%20discuss%20Meril%27s%20Vapi%20facility%20scope%3F%0A%0A%E2%80%94%20Vishal%20%7C%20HOMOVATION%20%7C%20%2B91%2063527%2061650"
+    },
+    b: {
+      target: "MD / Director Projects",
+      text: `Hi [Name],
+
+Vishal here from HOMOVATION Services, Surat.
+
+We build cleanrooms and GMP infrastructure for medical device and pharma companies in Gujarat. Meril Life Sciences came up because of your device manufacturing expansion — ISO 13485 cleanroom classification is usually the first thing audited.
+
+We've done similar work for device facilities in Vapi and the Surat belt. Full scope, no subcontractors, documentation included.
+
+Open to a site visit or a quick call this week?
+
+— Vishal | +91 63527 61650`,
+      wa: "Hi%20%5BName%5D%2C%0A%0AVishal%20from%20HOMOVATION%20Services%2C%20Surat.%0A%0AWe%20build%20ISO%2013485%20compliant%20cleanrooms%20and%20GMP%20infrastructure%20for%20device%20manufacturers%20in%20Gujarat.%20Meril%27s%20device%20expansion%20at%20Vapi%20came%20up%20%E2%80%94%20cleanroom%20classification%20is%20usually%20the%20first%20audit%20point.%0A%0AOpen%20to%20a%20site%20visit%20this%20week%3F%0A%0A%E2%80%94%20Vishal%20%7C%20HOMOVATION%20%7C%20%2B91%2063527%2061650"
+    }
+  },
+  10: {
+    name: "Ami Organics — Sachin GIDC",
+    a: {
+      target: "Plant Head / QA Director",
+      text: `Dear [Plant Head],
+
+I'm Vishal from HOMOVATION Services Pvt Ltd, Kamrej, Surat — a GMP infrastructure contractor with projects running across the Surat, Navsari, and South Gujarat pharma belt.
+
+Ami Organics' API manufacturing at Sachin GIDC is in scope for Schedule M 2023 and EDQM CEP audit compliance. The infrastructure areas most frequently flagged during GMP inspections in API facilities are:
+
+• Production floor surface integrity (seamless, chemical-resistant epoxy/PU)
+• QC lab and dispensing area wall/ceiling finish
+• Anti-fungal GMP painting in production zones
+
+We are local (Kamrej), which means rapid response and no logistics overhead.
+
+Would a complimentary facility walk-through work for you this week?
+
+— Vishal Tanvish | HOMOVATION Services Pvt Ltd
+📞 +91 63527 61650 | GSTIN: 24AAGCH6323N2ZD`,
+      wa: "Dear%20%5BPlant%20Head%5D%2C%0A%0AI%27m%20Vishal%20from%20HOMOVATION%20Services%2C%20Kamrej%2C%20Surat%20%E2%80%94%20GMP%20infrastructure%20contractor%20serving%20the%20South%20Gujarat%20pharma%20belt.%0A%0AAmi%20Organics%27%20Sachin%20GIDC%20facility%20is%20in%20scope%20for%20Schedule%20M%202023%20compliance.%20We%20cover%20GMP%20epoxy%20flooring%2C%20anti-fungal%20painting%2C%20and%20false%20ceiling%20for%20API%20production%20zones.%0A%0AWe%27re%20local%20%E2%80%94%20can%20be%20on%20site%20quickly.%20Open%20for%20a%20visit%20this%20week%3F%0A%0A%E2%80%94%20Vishal%20%7C%20HOMOVATION%20%7C%20%2B91%2063527%2061650"
+    },
+    b: {
+      target: "MD / Projects Manager",
+      text: `Hi [Name],
+
+Vishal from HOMOVATION Services — we're based in Kamrej, just near you.
+
+We do GMP flooring, painting, and cleanroom work for API and pharma manufacturers across Sachin GIDC, Surat, and Navsari. Ami Organics came up given your regulated market API work and the upcoming Schedule M 2023 requirements.
+
+We can assess and quote quickly — same week turnaround on proposals.
+
+Worth a 10-minute call?
+
+— Vishal | HOMOVATION | +91 63527 61650`,
+      wa: "Hi%20%5BName%5D%2C%0A%0AVishal%20from%20HOMOVATION%20Services%20%E2%80%94%20based%20in%20Kamrej%2C%20near%20you.%0A%0AWe%20do%20GMP%20flooring%2C%20painting%2C%20and%20cleanrooms%20for%20API%20manufacturers%20across%20Sachin%20GIDC%20and%20South%20Gujarat.%20Given%20Ami%20Organics%27%20regulated%20market%20API%20work%20and%20Schedule%20M%202023%20requirements%2C%20thought%20it%20was%20worth%20reaching%20out.%0A%0AWorth%20a%2010-minute%20call%3F%0A%0A%E2%80%94%20Vishal%20%7C%20HOMOVATION%20%7C%20%2B91%2063527%2061650"
+    }
+  }
+};
+
+// Populate select with all 10 companies
+const sel = document.getElementById('companySelect');
+companies.forEach(c => {
+  const opt = document.createElement('option');
+  opt.value = c.num;
+  opt.textContent = c.name + ' — ' + c.subtitle;
+  sel.appendChild(opt);
+});
+
+function loadTemplates() {
+  const val = parseInt(sel.value);
+  const container = document.getElementById('waTemplates');
+  if (!val) {
+    container.innerHTML = '<div style="color:#64748B;font-size:14px;grid-column:1/-1;text-align:center;padding:40px 0;">Select a company above to load its personalised message templates.</div>';
+    return;
+  }
+
+  // Use specific template if available, else generate generic
+  const tpl = waTemplates[val];
+  const company = companies.find(c => c.num === val);
+
+  let aText, bText, aWa, bWa, aTarget, bTarget;
+
+  if (tpl) {
+    aText = tpl.a.text; bText = tpl.b.text;
+    aWa = tpl.a.wa; bWa = tpl.b.wa;
+    aTarget = tpl.a.target; bTarget = tpl.b.target;
+  } else {
+    aTarget = company.contact;
+    bTarget = 'MD / Director';
+    aText = `Dear [${company.contact}],\n\nI'm Vishal from HOMOVATION Services Pvt Ltd, Kamrej, Surat — a GMP infrastructure contractor with active projects across Gujarat's pharma belt.\n\nWe understand that ${company.name} at ${company.subtitle} is working within ${company.standard} compliance requirements.\n\nOur specialisation: ${company.service}.\n\nWe bring full IQ/OQ/PQ documentation — so your QA and regulatory team has everything ready for inspection.\n\nWould you be available for a 15-minute call or plant visit this week?\n\n— Vishal Tanvish | HOMOVATION Services\n📞 +91 63527 61650 | GSTIN: 24AAGCH6323N2ZD`;
+    bText = `Hi [Name],\n\nVishal from HOMOVATION Services, Surat.\n\nWe do GMP flooring, cleanrooms, SS fabrication, and turnkey EPC for pharma manufacturers across Gujarat.\n\n${company.name} (${company.subtitle}) came up — specifically around: ${company.pain}\n\nHappy to come for a 15-minute site visit. No obligation, just a look at what's possible.\n\n— Vishal | +91 63527 61650`;
+    aWa = encodeURIComponent(aText);
+    bWa = encodeURIComponent(bText);
+  }
+
+  container.innerHTML = `
+    <div class="wa-card">
+      <div class="wa-card-header">
+        <span class="wa-version">Version A — Technical</span>
+        <span class="wa-target">For: ${aTarget}</span>
+      </div>
+      <div class="wa-text" id="waA_${val}">${aText}</div>
+      <div class="wa-actions">
+        <button class="btn-copy" onclick="copyText('waA_${val}', this)">&#128203; Copy</button>
+        <a class="btn-wa-open" href="https://wa.me/916352761650?text=${aWa}" target="_blank" rel="noopener">&#128172; Open WhatsApp</a>
+      </div>
+    </div>
+    <div class="wa-card">
+      <div class="wa-card-header">
+        <span class="wa-version">Version B — Benefit-Led</span>
+        <span class="wa-target">For: ${bTarget}</span>
+      </div>
+      <div class="wa-text" id="waB_${val}">${bText}</div>
+      <div class="wa-actions">
+        <button class="btn-copy" onclick="copyText('waB_${val}', this)">&#128203; Copy</button>
+        <a class="btn-wa-open" href="https://wa.me/916352761650?text=${bWa}" target="_blank" rel="noopener">&#128172; Open WhatsApp</a>
+      </div>
+    </div>
+  `;
+}
+
+function copyText(elementId, btn) {
+  const el = document.getElementById(elementId);
+  const text = el.innerText || el.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '📋 Copy'; btn.classList.remove('copied'); }, 2000);
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '📋 Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
